@@ -1,10 +1,10 @@
 # 相机直闪氛围感照片 · flash-mood-photo
 
-**说一句话，拿到一条"像朋友手机相册里的私密照片"那样的超写实提示词。**
+**说一句话，拿到一条"像朋友手机相册里的私密照片"那样的超写实直闪照片或 Live 实况动图提示词。**
 
-这是一个 [Claude Code](https://claude.com/claude-code) 技能（skill）。你只要说"深夜卧室里的慵懒自拍"这样一句话，它就按九个分区写出一条完整的中文文生图提示词，丢进 Nano Banana Pro 等工具直接出图：离得近、相机直闪、背景暗、人在看你、带几处会反光的小细节——不是图库照片，也不是商业精修大片。
+这是一个 [Claude Code](https://claude.com/claude-code) 技能（skill）。你只要说"深夜卧室里的慵懒自拍"这样一句话，它就按九个分区写出一条完整的中文文生图提示词，丢进 Nano Banana Pro 等工具直接出图：离得近、相机直闪、背景暗、人在看你、带几处会反光的小细节——不是图库照片，也不是商业精修大片。还支持**参考照片锁脸**和 **Live 实况动图模式**（面向 MAGI-2 / Seedance 等视频模型，出 4 秒 1080p 高清"刚好相机闪光那一瞬"的实况动态）。
 
-> **English summary:** One line in, a moody photoreal "flash snapshot" prompt out. Describe a moment (e.g. "lazy late-night selfie in the bedroom") and this Claude Code skill writes a complete Chinese text-to-image prompt in nine blocks — person, styling, moment, pose, setting, light, camera, texture, negative prompt — that reads like a real phone or point-and-shoot flash photo: close, imperfect device light, eye contact, a few catch-light details. No reference image, no follow-up questions.
+> **English summary:** One line in, a moody photoreal "flash snapshot" or **Live Photo** video prompt out. Describe a moment (e.g. "lazy late-night selfie in the bedroom") and this Claude Code skill writes a complete Chinese prompt — supporting text-to-image in nine blocks, reference-photo face-lock, and a **4s 1080p Live Photo mode** (for MAGI-2 / Seedance) that captures the exact split-second of an on-camera flash burst with natural micro-motion and eye contact. No follow-up questions.
 
 ## 出图效果
 
@@ -47,17 +47,18 @@
 
 默认补齐：9:16，手机直闪，24 岁东亚女性，趴桌抬眼看镜头，杯壁水珠做反光细节。
 
-## 两种用法
+## 三种用法
 
 | 模式 | 你给什么 | 得到什么 |
 |---|---|---|
-| **一句话模式**（默认） | 一句话，比如"深夜卧室里的慵懒自拍" | 原创面孔的完整提示词，直接文生图 |
+| **一句话模式**（默认） | 一句话，比如"深夜卧室里的慵懒自拍" | 原创面孔的完整九分区提示词，直接文生图 |
 | **参考照片锁脸模式** | 一张人像照片 + 一句话，比如"用这张脸，换成凌晨坐出租车回家" | 提示词开头多一个【参考】分区，**只锁五官**，发型、服装、首饰、表情、动作、场景、光线全部重新写；把照片和提示词一起传给支持参考图的出图工具 |
+| **Live 实况动图模式**（新增） | 一句话（可选附一张人像照片锁脸），比如"参考这张脸，出一条刚好相机闪光瞬间的氛围感 Live 图" | 面向 **MAGI-2 / Seedance** 等视频模型的 **4 秒 9:16 1080p** 实况提示词：暗处微动 → 约 0.15 秒冷白爆闪（微眯眼但不闭眼）→ 熄灭回落余韵，裁 1.5–2 秒即为真 iPhone Live Photo 质感 |
 
-锁脸模式的几个要点（详见 `SKILL.md`）：
-- 文字里不再重新描述五官，只写"与参考照片一致"，免得文字和照片打架。
-- 为了像：脸至少露出四分之三，表情别大到挤变五官，光线里写"肤色和参考照片一致"。
-- 负面提示词开头固定"不像参考人物、五官变形、换脸痕迹"，并把照片里的旧造型列进去，防止被带进新图。
+锁脸模式与 Live 模式的几个要点（详见 `SKILL.md`）：
+- **锁脸保像**：文字里不再重新描述五官，只写"与参考照片一致"配骨相锚点，免得文字和照片打架；脸至少露出四分之三，表情别大到挤变五官，光线里写"肤色和参考照片一致"。
+- **Live 实况避坑**：实测图片模型的 GIF 拼图模式分辨率低、易手部瞬移且前段压不黑，推荐直接用视频模型出 4 秒 1080p 实况；全程锁定正脸微侧、手远离脸部防偏移和伪人感，闪光瞬间允许眼尾轻轻微眯但严禁闭眼。
+- **负面词控制**：负面提示词开头固定"不像参考人物、五官变形、换脸痕迹"，并把照片里的旧造型列进去，防止被带进新图。
 
 ## 为什么有氛围感：八件套
 
@@ -89,16 +90,17 @@ git clone https://github.com/DirectorKun/flash-mood-photo.git ~/.claude/skills/f
 - "相机直闪氛围感照片：深夜卧室里的慵懒自拍"
 - "凌晨健身完在电梯里对镜自拍的男人"
 - "帮我写一条出图提示词：聚会散场后在天台吹风的男生"
+- "参考这张照片的人脸，出一个刚好相机闪光瞬间的氛围感 Live 实况动图"
 
-不满意哪一项，下一句直接说"换成傻瓜机直闪""改成男生""比例 4:5"。
+不满意哪一项，下一句直接说"换成傻瓜机直闪""改成男生""比例 4:5""闪光的时候微微眯眼"。
 
 ## 文件结构
 
 ```
 flash-mood-photo/
-├── SKILL.md                 # 八件套、输出格式、九个分区怎么写、硬规则、验收、翻车对策
+├── SKILL.md                 # 八件套、九分区写法、锁脸模式、Live 实况模式、硬规则、验收、翻车对策
 ├── references/
-│   ├── examples.md          # 3 条实测样板 + 1 条锁脸模式写法示例
+│   ├── examples.md          # 3 条静态实测样板 + 2 条锁脸实测样板 + 1 条 Live 实况动图实测样板
 │   └── presets.md           # 7 种设备光预设 + 不要默认用的图库光 + 焦段速查
 └── images/                  # README 里的出图效果
 ```
@@ -123,6 +125,11 @@ flash-mood-photo/
 `references/examples.md` 和 `images/` 里的人物、场景都是虚构的，图片全部为 AI 生成，只用来展示写法和效果。
 
 ## 更新记录
+
+### 2026-12-01
+- **新增 Live 实况动图模式（刚好相机闪光的瞬间）**：面向 MAGI-2 / Seedance 等视频模型输出 4 秒 9:16 1080p 高清实况提示词，按"0—1.5s 暗处微动 → 1.5—1.7s 约 0.15s 冷白爆闪定格 → 1.7—4.0s 熄灭回落余韵"三段式结构，支持原创面孔和参考照片锁脸。
+- **实测避坑沉淀**：明确不用图片模型的 GIF 多格拼图模式（单帧低清、手部易瞬移、前段压不黑）；总结视频锁脸防偏移与去伪人感法则（全程锁正脸微侧不做大幅度转头、手远离脸部、把迷离诱惑与眼神空洞呆滞切开、闪光瞬间允许眼尾轻轻微微一眯但严禁闭眼/翻白眼）。
+- 新增实测通过的 Live 实况动图样板「深夜街头暗角直闪 4s（MAGI-2 · 锁脸）」，并在翻车对策表补充 Live 专属改法。
 
 ### 2026-11-19
 - 锁脸模式再修正：八件套不因锁脸放松（瞬间写成做事被打断、背景压黑、画面歪、切头顶）；焦段改用约 35mm 隔一臂拍，避免广角把脸拉宽；负面提示词控制在 30 项左右。
